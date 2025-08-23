@@ -90,61 +90,9 @@ class FleetViewModel: ObservableObject {
         errorMessage = nil
         
         do {
-            // TODO: Replace with actual Supabase call when client is uncommented
-            // let vehicles = try await SupabaseClient.shared.fetchVehicles()
-            
-            // Mock data based on actual database content
-            let mockVehicles = [
-                Vehicle(
-                    id: "c09b0271-3a11-4ee4-9c28-61fdc683c49a",
-                    model: "Mercedes EQS",
-                    capacity: 4,
-                    licensePlate: "DK-LIMO-03",
-                    status: .active,
-                    hourlyRate: 1000.00,
-                    imageUrl: "/EQS.png",
-                    createdAt: Date(),
-                    updatedAt: Date()
-                ),
-                Vehicle(
-                    id: "b77dbe04-3cee-47a0-990b-a0aaef5cfc90",
-                    model: "Mercedes EQV",
-                    capacity: 6,
-                    licensePlate: "DK-LIMO-02",
-                    status: .active,
-                    hourlyRate: 800.00,
-                    imageUrl: "/EQV.png",
-                    createdAt: Date(),
-                    updatedAt: Date()
-                ),
-                Vehicle(
-                    id: "a7b40a91-f9d7-498f-a59f-f47f91208359",
-                    model: "Mercedes EQV",
-                    capacity: 6,
-                    licensePlate: "DK-LIMO-1",
-                    status: .active,
-                    hourlyRate: 800.00,
-                    imageUrl: "/EQV.png",
-                    createdAt: Date(),
-                    updatedAt: Date()
-                ),
-                Vehicle(
-                    id: "2db1541c-d669-41f7-b5ec-5d94e9faaa65",
-                    model: "Mercedes EQV",
-                    capacity: 6,
-                    licensePlate: "DK-LIMO-04",
-                    status: .active,
-                    hourlyRate: 800.00,
-                    imageUrl: "/EQV.png",
-                    createdAt: Date(),
-                    updatedAt: Date()
-                )
-            ]
-            
-            // Simulate network delay
-            try await Task.sleep(nanoseconds: 1_000_000_000)
-            
-            self.vehicles = mockVehicles
+            // Fetch real vehicle data from Supabase
+            let vehicles = try await SupabaseManager.shared.fetchVehicles()
+            self.vehicles = vehicles
         } catch {
             self.errorMessage = error.localizedDescription
         }
@@ -159,18 +107,19 @@ struct FleetVehicleCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             // Vehicle Image
-            AsyncImage(url: URL(string: "https://qmevraqipmkspaamnafp.supabase.co/storage/v1/object/public/vehicle-images\(vehicle.imageUrl ?? "")")) { image in
-                image
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-            } placeholder: {
+            ZStack {
                 Rectangle()
                     .fill(LuxuryColors.charcoal)
-                    .overlay(
-                        Image(systemName: "car.fill")
-                            .font(.system(size: 40))
-                            .foregroundColor(LuxuryColors.gold)
-                    )
+                
+                if let imageName = getLocalImageName(for: vehicle.imageUrl) {
+                    Image(imageName)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } else {
+                    Image(systemName: "car.fill")
+                        .font(.system(size: 40))
+                        .foregroundColor(LuxuryColors.gold)
+                }
             }
             .frame(height: 200)
             .clipped()
@@ -185,7 +134,7 @@ struct FleetVehicleCard: View {
                     
                     Spacer()
                     
-                    Text("€\(Int(vehicle.hourlyRate))/hr")
+                    Text("\(Int(vehicle.hourlyRate)) DKK/hr")
                         .font(LuxuryFonts.headline)
                         .foregroundColor(LuxuryColors.gold)
                 }
@@ -224,6 +173,20 @@ struct FleetVehicleCard: View {
         }
         .background(LuxuryColors.onyx)
         .cornerRadius(16)
+    }
+    
+    private func getLocalImageName(for imagePath: String?) -> String? {
+        guard let imagePath = imagePath else { return nil }
+        
+        // Map database image URLs to local bundle image names
+        switch imagePath {
+        case "/EQS.png":
+            return "EQS"
+        case "/EQV.png":
+            return "EQV"
+        default:
+            return nil
+        }
     }
 }
 

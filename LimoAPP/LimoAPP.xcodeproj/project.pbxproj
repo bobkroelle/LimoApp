@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7792B9732E58B2D40068F4FA /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 7792B9722E58B2D40068F4FA /* Supabase */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		777C71382E575D600054427E /* LimoAPP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LimoAPP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7792B9732E58B2D40068F4FA /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +38,7 @@
 			isa = PBXGroup;
 			children = (
 				777C713A2E575D600054427E /* LimoAPP */,
+				7792B9712E58B2D40068F4FA /* Frameworks */,
 				777C71392E575D600054427E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +49,13 @@
 				777C71382E575D600054427E /* LimoAPP.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		7792B9712E58B2D40068F4FA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -65,6 +78,7 @@
 			);
 			name = LimoAPP;
 			packageProductDependencies = (
+				7792B9722E58B2D40068F4FA /* Supabase */,
 			);
 			productName = LimoAPP;
 			productReference = 777C71382E575D600054427E /* LimoAPP.app */;
@@ -94,6 +108,9 @@
 			);
 			mainGroup = 777C712F2E575D600054427E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7792B9702E58B0E60068F4FA /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 777C71392E575D600054427E /* Products */;
 			projectDirPath = "";
@@ -324,6 +341,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7792B9702E58B0E60068F4FA /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7792B9722E58B2D40068F4FA /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7792B9702E58B0E60068F4FA /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 777C71302E575D600054427E /* Project object */;
 }

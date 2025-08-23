@@ -9,11 +9,23 @@ import SwiftUI
 import MapKit
 
 struct ContentView: View {
+    @StateObject private var authViewModel = AuthViewModel()
     @State private var showingBookingFlow = false
     @State private var showingFleetView = false
     @State private var showingMyBookings = false
     
     var body: some View {
+        Group {
+            if authViewModel.isAuthenticated {
+                mainAppView
+            } else {
+                AuthView()
+                    .environmentObject(authViewModel)
+            }
+        }
+    }
+    
+    private var mainAppView: some View {
         NavigationStack {
             ZStack {
                 LuxuryGradients.blackGradient
@@ -59,6 +71,16 @@ struct ContentView: View {
                             showingMyBookings = true
                         }
                         .luxuryButton(variant: .ghost, size: .medium)
+                        
+                        // Sign Out Button
+                        Button("Sign Out") {
+                            Task {
+                                await authViewModel.signOut()
+                            }
+                        }
+                        .font(LuxuryFonts.caption)
+                        .foregroundColor(LuxuryColors.silver)
+                        .padding(.top, 20)
                     }
                     .padding(.horizontal, 32)
                     
